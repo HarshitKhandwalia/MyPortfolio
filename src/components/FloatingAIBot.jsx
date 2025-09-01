@@ -271,6 +271,118 @@ export const FloatingAIBot = () => {
     setIsOpen((prev) => !prev);
   };
 
+  const presetTags = [
+    { id: 1, label: 'Fun', question: "Tell me something fun about yourself!" },
+    { id: 2, label: 'Sports', question: "What sports do you play and why do you love them?" },
+    { id: 3, label: 'Amaze Me', question: "What's the most amazing thing you've built or experienced?" },
+    { id: 4, label: 'Projects', question: "Show me your coolest projects!" },
+    { id: 5, label: 'Skills', question: "What are your top tech skills?" },
+    { id: 6, label: 'Hobbies', question: "What do you do for fun besides coding?" }
+  ];
+
+  const handlePresetTagClick = (question) => {
+    // Set the message and immediately send it
+    setInputMessage(question);
+    
+    // Create user message
+    const userMessage = {
+      id: messages.length + 1,
+      text: question,
+      isBot: false,
+      timestamp: new Date().toLocaleTimeString(),
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setInputMessage('');
+    setIsTyping(true);
+
+    // Add user message to conversation history
+    const updatedHistory = [...conversationHistory, { role: "user", content: question }];
+    if (updatedHistory.length > 20) {
+      updatedHistory.splice(0, updatedHistory.length - 20);
+    }
+    setConversationHistory(updatedHistory);
+
+    // Check for navigation keywords
+    const lowerInput = question.toLowerCase();
+    if (lowerInput.includes('project')) {
+      setTimeout(() => navigateToSection('Projects'), 1000);
+    } else if (lowerInput.includes('about')) {
+      setTimeout(() => navigateToSection('about'), 1000);
+    } else if (lowerInput.includes('contact')) {
+      setTimeout(() => navigateToSection('contact'), 1000);
+    }
+
+    // Send to backend
+    const sendPresetMessage = async () => {
+      try {
+        const backendUrl = 'https://portfoliobackend-production-eb45.up.railway.app/api/ask_gemini/';
+
+        console.log('Sending preset message to backend:', {
+          question: question,
+          conversation_history: updatedHistory,
+        });
+
+        const response = await fetch(backendUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            question: question,
+            conversation_history: updatedHistory,
+          }),
+        });
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(
+            `HTTP error! status: ${response.status}, message: ${errorText}`
+          );
+        }
+
+        const data = await response.json();
+        const aiText =
+          data.answer ||
+          "I'm sorry, I couldn't process your request right now. Please try again.";
+
+        const botResponse = {
+          id: messages.length + 2,
+          text: aiText,
+          isBot: true,
+          timestamp: new Date().toLocaleTimeString(),
+        };
+
+        setMessages((prev) => [...prev, botResponse]);
+        
+        // Add bot response to conversation history
+        setConversationHistory(prev => [...prev, { role: "assistant", content: aiText }]);
+
+      } catch (error) {
+        let errorMessage =
+          "I'm experiencing some technical difficulties right now. Please try again in a moment.";
+
+        if (String(error.message || '').includes('Failed to fetch')) {
+          errorMessage =
+            'Unable to connect to the backend service. Please make sure the server is running.';
+        } else if (String(error.message || '').includes('400')) {
+          errorMessage = 'There was an issue with the request format.';
+        }
+
+        const errorResponse = {
+          id: messages.length + 2,
+          text: errorMessage,
+          isBot: true,
+          timestamp: new Date().toLocaleTimeString(),
+        };
+
+        setMessages((prev) => [...prev, errorResponse]);
+      } finally {
+        setIsTyping(false);
+      }
+    };
+
+    sendPresetMessage();
+  };
+
   return (
     <>
       {/* Floating Icon */}
@@ -512,8 +624,21 @@ export const FloatingAIBot = () => {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input Area */}
-            <div className="border-t border-white/10 p-3 md:p-4 bg-gray-900/30">
+            {/* Preset Tags */}
+            <div className="border-t border-white/10 p-3 md:p-4 bg-gray-900/20">
+              <div className="flex flex-wrap gap-2 mb-3">
+                {presetTags.map((tag) => (
+                  <button
+                    key={tag.id}
+                    onClick={() => handlePresetTagClick(tag.question)}
+                    className="px-3 py-1.5 bg-gradient-to-r from-blue-500/20 to-purple-600/20 hover:from-blue-500/30 hover:to-purple-600/30 border border-blue-500/30 hover:border-blue-500/50 rounded-full text-xs text-blue-300 hover:text-blue-200 transition-all duration-200 backdrop-blur-sm hover:scale-105"
+                  >
+                    {tag.label}
+                  </button>
+                ))}
+              </div>
+              
+              {/* Input Area */}
               <div className="flex items-end space-x-2 md:space-x-3">
                 <div className="flex-1 bg-gray-800/70 backdrop-blur-sm border border-gray-600/30 rounded-3xl px-3 md:px-4 py-2 focus-within:border-blue-500/50 transition-colors">
                   <textarea
