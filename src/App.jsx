@@ -8,6 +8,7 @@ import { Home } from './components/sections/Home';
 import { About } from './components/sections/About';
 import {Projects} from './components/sections/Projects';
 import { Contact } from './components/sections/Contact';
+import { FloatingAIBot } from './components/FloatingAIBot';
 import  MiscProjects  from './components/sections/MiscProjects';
 function App() {
   const [isLoaded,setIsLoaded] = useState(false);
@@ -23,6 +24,7 @@ function App() {
         <Projects/>
         {/* <MiscProjects/> */}
         <Contact/>
+        <FloatingAIBot />
       </div>
     </>
   )

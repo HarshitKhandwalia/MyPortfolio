@@ -11,9 +11,9 @@ export const MobileMenu = ({menuOpen,setMenuOpen}) => {
             </button>
             <a href="#home" onClick={() => setMenuOpen(false)} className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menuOpen? "opacity-100 translate-y-0":"opacity-0 translate-y-5"}`}>Home</a>
                     <a href="#about" onClick={() => setMenuOpen(false)} className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menuOpen? "opacity-100 translate-y-0":"opacity-0 translate-y-5"}`}>About</a>
-                    <a href="#contact" onClick={() => setMenuOpen(false)} className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menuOpen? "opacity-100 translate-y-0":"opacity-0 translate-y-5"}`}>Contact</a>
                     <a href="#Projects" onClick={() => setMenuOpen(false)} className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menuOpen? "opacity-100 translate-y-0":"opacity-0 translate-y-5"}`}>Projects</a>
-                    <a href="https://twiterrr.onrender.com" onClick={() => setMenuOpen(false)} className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menuOpen? "opacity-100 translate-y-0":"opacity-0 translate-y-5"}`}>Twitterrrr</a>
+                    <a href="#contact" onClick={() => setMenuOpen(false)} className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menuOpen? "opacity-100 translate-y-0":"opacity-0 translate-y-5"}`}>Contact</a>
+                    <a href="https://twiterrr-production.up.railway.app" onClick={() => setMenuOpen(false)} className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300 ${menuOpen? "opacity-100 translate-y-0":"opacity-0 translate-y-5"}`}>Twitterrrr</a>
                      
         </div>
     );

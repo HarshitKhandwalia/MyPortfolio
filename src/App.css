@@ -1,0 +1,34 @@
+/* Video element styling to prevent play button display */
+video::-webkit-media-controls {
+    display: none !important;
+}
+
+video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+}
+
+video::-webkit-media-controls-play-button {
+    display: none !important;
+}
+
+video::-webkit-media-controls-overlay-play-button {
+    display: none !important;
+}
+
+/* Ensure video fills container properly */
+video {
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* Hide any default video controls */
+video::-webkit-media-controls-panel {
+    display: none !important;
+}
+
+/* Firefox video controls */
+video::-moz-media-controls {
+    display: none !important;
+}
+
+
